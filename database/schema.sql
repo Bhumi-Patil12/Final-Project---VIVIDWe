@@ -58,6 +58,7 @@ CREATE TABLE IF NOT EXISTS viewer_profiles (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
+--4. Reel Section
 CREATE TABLE IF NOT EXISTS reels (
     id INT AUTO_INCREMENT PRIMARY KEY,
     clerk_user_id VARCHAR(255) NOT NULL,
@@ -74,11 +75,14 @@ ADD COLUMN views_count INT DEFAULT 0;
 
 USE vivid_db;
 
+--5. Counting Likes and Views
+
 UPDATE reels SET likes_count = 0 WHERE likes_count IS NULL;
 UPDATE reels SET views_count = 0 WHERE views_count IS NULL;
 
 USE vivid_db;
 
+--6. Uploading Business Opportunities
 CREATE TABLE IF NOT EXISTS business_opportunities (
     id INT AUTO_INCREMENT PRIMARY KEY,
     clerk_user_id VARCHAR(255) NOT NULL,
